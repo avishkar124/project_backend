@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Crime Complaint Management & Awareness</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* COLOR SYSTEM */
+:root {
+    --primary: #0b3c5d;
+    --secondary: #328cc1;
+    --accent: #ffc107;
+    --danger: #dc3545;
+    --success: #28a745;
+    --bg: #f4f6f9;
+    --text: #333;
+}
+
+/* GLOBAL */
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+
+/* HEADER */
+header {
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    padding: 10px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.logo {
+    width: 50px;
+    margin-right: 8px;
+}
+
+.logo-container h2 {
+    font-size: 23px;
+    margin: 0;
+}
+
+/* NAV */
+nav {
+    display: flex;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 700;
+    position: relative;
+    padding: 7px 0;
+    cursor: pointer;
+}
+
+nav a::after {
+    content: "";
+    width: 0%;
+    height: 2px;
+    background: var(--accent);
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    transition: 0.3s;
+}
+
+nav a:hover::after { width: 100%; }
+
+/* CONTACT DROPDOWN */
+.contact-dropdown {
+    position: relative;
+}
+
+.dropdown-box {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 35px;
+    background: white;
+    color: #333;
+    min-width: 260px;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    z-index: 999;
+    text-align: left;
+}
+
+.dropdown-box h3 {
+    margin-top: 12px;
+    margin-bottom: 4px;
+    color: var(--secondary);
+    font-size: 16px;
+}
+
+.dropdown-box p {
+    margin: 6px 0 12px;
+    font-size: 14px;
+    color: #555;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(rgba(11,60,93,0.85), rgba(50,140,193,0.85)),
+                 url("cyber3.jpg") center/cover no-repeat;
+    padding: 100px 20px;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 { font-size: 42px; margin-bottom: 10px; }
+
+.hero p { max-width: 700px; margin: auto; margin-bottom: 30px;
+ }
+
+/* BUTTONS */
+.hero button,
+.action button {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-register { background: var(--success); color: white; }
+.btn-login { background: var(--accent); }
+
+.hero button:hover,
+.action button:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* SECTION WIDTH */
+section {
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* STATS */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 60px 20px;
+    flex-wrap: wrap;
+    background: white;
+}
+
+.stat-box {
+    text-align: center;
+    background: #f8fbff;
+    padding: 25px;
+    border-radius: 15px;
+    width: 220px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.stat-box:hover { transform: translateY(-6px); }
+
+/* AWARENESS */
+.awareness {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.awareness h2 {
+    color: var(--primary);
+    margin-bottom: 40px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    width: 260px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.card img {
+    height: 110px;
+    margin-bottom: 15px;
+}
+
+.card h3 { color: var(--secondary); }
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* ACTION */
+.action {
+    background: linear-gradient(to right, #eaf2f8, #d6eaf8);
+    padding: 60px 20px;
+    text-align: center;
+    border-radius: 20px;
+    margin: 40px auto;
+}
+
+/* FOOTER */
+footer {
+    background: var(--primary);
+    color: white;
+    padding: 40px 20px;
+    margin-top: 50px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.footer-box {
+    max-width: 250px;
+}
+
+.footer-box h3 {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+}
+
+footer a {
+    color: #ddd;
+    text-decoration: none;
+}
+
+footer a:hover { color: white; }
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+    color: #bbb;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo-container">
+        <img src="logoW.png.png" class="logo" alt="Cyber Crime Portal Logo">
+        <h2>Cyber Crime Portal</h2>
+    </div>
+
+    <nav>
+        <a href="awareness.html">Awareness</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+
+        <!-- CONTACT DROPDOWN -->
+        <div class="contact-dropdown">
+            <a onclick="toggleContact()">Contact ▾</a>
+
+            <div id="contactBox" class="dropdown-box">
+                <h3>Helpline</h3>
+                <p><strong>📞 1930</strong> (24×7 Cyber Fraud Support)</p>
+
+                <h3>Email</h3>
+                <p>📧 cyberhelp@example.com</p>
+
+                <h3>Office</h3>
+                <p>Cyber Crime Cell,<br>Pune, Maharashtra, India</p>
+
+                <h3>Working Hours</h3>
+                <p>Mon – Fri : 10:00 AM – 6:00 PM</p>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Stay Safe Online</h1>
+    <p>Report cyber crimes and protect yourself from phishing, fraud, and identity theft.</p>
+    <button class="btn-register" onclick="goRegister()">Register</button>
+    <button class="btn-login" onclick="goLogin()">Login</button>
+</section>
+
+<section class="stats">
+    <div class="stat-box">
+        <h2>1930</h2>
+        <p>Helpline Number</p>
+    </div>
+    <div class="stat-box">
+        <h2>24×7</h2>
+        <p>Support Available</p>
+    </div>
+    <div class="stat-box">
+        <h2>Secure</h2>
+        <p>Complaint System</p>
+    </div>
+</section>
+
+<section class="awareness">
+    <h2>Cyber Crime Awareness</h2>
+    <div class="cards">
+        <div class="card">
+            <img src="cyber_pishing.jpg" alt="Phishing Attack Illustration">
+            <h3>Phishing</h3>
+            <p>Fake emails or messages used to steal passwords and bank details.</p>
+        </div>
+
+        <div class="card">
+            <img src="cyber_identityTheft.jpg" alt="Identity Theft Illustration">
+            <h3>Identity Theft</h3>
+            <p>Using your personal data for illegal financial activities.</p>
+        </div>
+
+        <div class="card">
+            <img src="cyber_fraud.jpg" alt="Online Fraud Illustration">
+            <h3>Online Fraud</h3>
+            <p>Scams through fake websites, apps, and payment links.</p>
+        </div>
+    </div>
+</section>
+
+<section class="action">
+    <h2>Victim of Cyber Crime?</h2>
+    <p>Register your complaint immediately and track status securely.</p>
+    <button onclick="goComplaint()">File a Complaint</button>
+</section>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-box">
+            <h3>About</h3>
+            <p>Cyber Crime Complaint Management System helps citizens report cyber crimes securely.</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Legal</h3>
+            <p><a href="#">Privacy Policy</a></p>
+            <p><a href="#">Terms & Conditions</a></p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact</h3>
+            <p>Helpline: <strong>1930</strong></p>
+            <p>Email: cyberhelp@example.com</p>
+            <p>India</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Cyber Crime Complaint Management System
+    </div>
+</footer>
+
+<script>
+function goRegister() {
+    window.location.href = "register.html";
+}
+function goLogin() {
+    window.location.href = "login.html";
+}
+function goComplaint() {
+    alert("Please login to register a complaint.");
+    window.location.href = "login.html";
+}
+
+/* CONTACT DROPDOWN TOGGLE */
+function toggleContact() {
+    const box = document.getElementById("contactBox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+/* CLOSE DROPDOWN WHEN CLICKING OUTSIDE */
+document.addEventListener("click", function(event) {
+    const dropdown = document.querySelector(".contact-dropdown");
+    const box = document.getElementById("contactBox");
+
+    if (!dropdown.contains(event.target)) {
+        box.style.display = "none";
+    }
+});
+</script>
+
+
+</body>
+</html>
+in hero section, add an image at background

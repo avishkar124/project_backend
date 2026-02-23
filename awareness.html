@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Crime Awareness</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(to right, #eef2f7, #f9fbfd);
+}
+
+/* Header */
+header {
+    background: linear-gradient(90deg, #0b3c5d, #124e78);
+    color: white;
+    padding: 12px 30px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    margin-right: 12px;
+}
+
+/* Main Card */
+.awareness-container {
+    width: 85%;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.awareness-container h2 {
+    color: #0b3c5d;
+    margin-bottom: 18px;
+}
+
+.awareness-container p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    color: #444;
+}
+
+/* Accordion */
+.accordion-item {
+    border: none;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.accordion-header {
+    padding: 16px 18px;
+    background: #f4f6f9;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.25s ease;
+}
+
+.accordion-header:hover {
+    background: #e3f2fd;
+}
+
+.accordion-content {
+    display: none;
+    padding: 16px 18px;
+    background: #ffffff;
+    font-size: 14px;
+    border-top: 1px solid #eee;
+    color: #555;
+}
+
+.arrow {
+    font-size: 15px;
+    color: #0b3c5d;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .awareness-container {
+        width: 92%;
+        padding: 25px;
+    }
+
+    .logo {
+        width: 50px;
+        height: 50px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo-container">
+        <img src="logoW.png.png" alt="Logo" class="logo">
+        <h2>Cyber Crime Portal</h2>
+    </div>
+</header>
+
+<section class="awareness-container">
+
+<h2>Learn About Cybercrime</h2>
+
+<p>
+In general cybercrime may be defined as “Any unlawful act where computer or 
+communication device or computer network is used to commit or facilitate 
+the commission of crime”.
+</p>
+
+<p>
+Below is a list of some of the cybercrimes along with their indicative explanation. 
+This is to facilitate better reporting of complaints.
+</p>
+
+<div class="accordion">
+
+<div class="accordion-item">
+<div class="accordion-header" onclick="toggle(this)">
+1. Child Pornography / CSAM <span class="arrow">▼</span>
+</div>
+<div class="accordion-content">
+Publishing or storing sexually explicit content involving minors is a serious offense under IT Act and IPC.
+</div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header" onclick="toggle(this)">
+2. Cyber Bullying <span class="arrow">▼</span>
+</div>
+<div class="accordion-content">
+Online harassment through social media, emails, or messaging platforms.
+</div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header" onclick="toggle(this)">
+3. Cyber Stalking <span class="arrow">▼</span>
+</div>
+<div class="accordion-content">
+Repeated monitoring or harassment using digital tools causing fear or distress.
+</div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header" onclick="toggle(this)">
+4. Cyber Grooming <span class="arrow">▼</span>
+</div>
+<div class="accordion-content">
+Building emotional connection with minors online for exploitation.
+</div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header" onclick="toggle(this)">
+5. Online Job Fraud <span class="arrow">▼</span>
+</div>
+<div class="accordion-content">
+Fake job offers to steal money or personal data.
+</div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header" onclick="toggle(this)">
+6. Online Sextortion <span class="arrow">▼</span>
+</div>
+<div class="accordion-content">
+Threatening to leak private images for money or favors.
+</div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header" onclick="toggle(this)">
+7. Vishing <span class="arrow">▼</span>
+</div>
+<div class="accordion-content">
+Fraud phone calls pretending to be bank officials to steal financial data.
+</div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header" onclick="toggle(this)">
+8. Sexting <span class="arrow">▼</span>
+</div>
+<div class="accordion-content">
+Sending sexually explicit content via mobile or internet.
+</div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header" onclick="toggle(this)">
+9. Smishing <span class="arrow">▼</span>
+</div>
+<div class="accordion-content">
+Fraud SMS with malicious links or fake numbers.
+</div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header" onclick="toggle(this)">
+10. SIM Swap Scam <span class="arrow">▼</span>
+</div>
+<div class="accordion-content">
+Fraudsters get duplicate SIM to receive OTP and access bank accounts.
+</div>
+</div>
+
+</div>
+
+</section>
+
+<script>
+function toggle(element) {
+    const content = element.nextElementSibling;
+    const arrow = element.querySelector(".arrow");
+
+    if (content.style.display === "block") {
+        content.style.display = "none";
+        arrow.textContent = "▼";
+    } else {
+        content.style.display = "block";
+        arrow.textContent = "▲";
+    }
+}
+</script>
+
+</body>
+</html>
