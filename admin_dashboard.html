@@ -6,158 +6,79 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
-/* GLOBAL */
 body {
-    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-family: Arial;
+    background: #f4f6f9;
     margin: 0;
-    min-height: 100vh;
-
-    /* Single smooth background layer */
-    background-image: linear-gradient(rgba(11,60,93,0.92), rgba(11,60,93,0.92)),
-                      url("cyber3.jpg");
-
-    background-size: cover;        /* always fill screen */
-    background-position: center;   /* keep image centered */
-    background-repeat: no-repeat;  /* prevent tiling */
-    background-attachment: fixed;  /* optional parallax effect */
 }
 
 /* HEADER */
 header {
-    background: rgba(11, 60, 93, 0.95);
-    backdrop-filter: blur(6px);
+    background: linear-gradient(to right, #0b3c5d, #328cc1);
     color: white;
-    padding: 12px 22px;   /* increased a bit */
+    padding: 15px 25px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.25);
 }
 
-.logo {
-    width: 50px;   /* slightly bigger logo */
-    height: 50px;
-    margin-right: 8px;
-}
-
-header h2 {
-    font-size: 20px;   /* slightly bigger text */
-    margin: 0;
-}
-
-header button {
-    padding: 6px 14px;
-    font-size: 13px;
-    border-radius: 16px;
-}
 .logo-container {
     display: flex;
     align-items: center;
 }
 
-header button:hover {
-    background: #c82333;
-    transform: translateY(-2px);
+.logo {
+    width: 60px;
+    margin-right: 10px;
 }
 
-/* CONTAINER CARD */
-.container {
-    width: 92%;
-    margin: 40px auto;
-    background: rgba(255,255,255,0.95);
-    padding: 25px;
-    border-radius: 15px;
-    box-shadow: 0 10px 35px rgba(0,0,0,0.25);
-}
-
-/* HEADING */
-.container h3 {
-    text-align: center;
+button {
+    padding: 6px 12px;
+    background: #ffffff;
     color: #0b3c5d;
-    margin-bottom: 20px;
-    position: relative;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
 }
 
-.container h3::after {
-    content: "";
-    display: block;
-    width: 70px;
-    height: 3px;
-    background: #ffc107;
-    margin: 8px auto 0;
-    border-radius: 2px;
+button:hover {
+    background: #ddd;
 }
 
-/* TABLE */
+/* CONTENT */
+.container {
+    width: 90%;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+h3 {
+    color: #0b3c5d;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
-    border-radius: 12px;
-    overflow: hidden;
+    margin-top: 15px;
 }
 
-/* HEADER CELLS */
+th, td {
+    padding: 10px;
+    border: 1px solid #ccc;
+    text-align: center;
+}
+
 th {
     background: #0b3c5d;
     color: white;
-    padding: 14px 10px;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-
-    text-align: center;        /* horizontal center */
-    vertical-align: middle;    /* vertical center */
-    border-right: 2px solid #ffffff33;
 }
 
-th:last-child {
-    border-right: none;
-}
-
-/* DATA CELLS */
-td {
-    padding: 14px 10px;
-    border-bottom: 1px solid #eee;
-    font-size: 14px;
-
-    text-align: center;        /* horizontal center */
-    vertical-align: middle;    /* vertical center */
-}
-
-/* STRIPED ROWS */
-tr:nth-child(even) {
-    background: #f8fbff;
-}
-
-tr:hover {
-    background: #eaf4ff;
-}
-
-/* STATUS TEXT STYLE */
-td:nth-child(3) {
-    font-weight: 600;
-    color: #0b3c5d;
-}
-
-/* DROPDOWN CENTER */
-td select {
-    display: block;
-    margin: auto;
-}
-/* DROPDOWN */
 select {
-    padding: 6px 10px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-    font-size: 13px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-select:focus {
-    border-color: #328cc1;
-    outline: none;
-    box-shadow: 0 0 6px rgba(50,140,193,0.6);
+    padding: 5px;
 }
 </style>
 </head>
@@ -165,11 +86,16 @@ select:focus {
 <body>
 
 <header>
-<div class="logo-container">
-    <img src="logoW.png.png" alt="Logo" class="logo">
-    <h2>Cyber Crime Portal</h2>
-</div>
-<button onclick="logout()">Logout</button>
+    <div class="logo-container">
+        <img src="logoW.png.png" class="logo">
+        <h2>Admin Dashboard</h2>
+    </div>
+    <div>
+        <button onclick="window.location.href='manage_officers.html'">
+            Manage Officers
+        </button>
+        <button onclick="logout()">Logout</button>
+    </div>
 </header>
 
 <div class="container">
@@ -182,7 +108,7 @@ select:focus {
     <th>Title</th>
     <th>Type</th>
     <th>Status</th>
-    <th>Assign Officer</th>
+    <th>Assigned Officer</th>
 </tr>
 </thead>
 <tbody id="complaintTable"></tbody>
@@ -190,15 +116,22 @@ select:focus {
 </div>
 
 <script>
-// Role protection
+// Role Protection
 if (localStorage.getItem("role") !== "admin") {
     window.location.href = "login.html";
 }
 
 let complaints = JSON.parse(localStorage.getItem("complaints")) || [];
+let officers = JSON.parse(localStorage.getItem("officers")) || [];
 let table = document.getElementById("complaintTable");
 
+// Load complaints
 complaints.forEach((c, index) => {
+
+    let officerOptions = officers.map(o =>
+        `<option value="${o}" ${c.assignedOfficer === o ? "selected" : ""}>${o}</option>`
+    ).join("");
+
     table.innerHTML += `
     <tr>
         <td>${c.id}</td>
@@ -208,23 +141,25 @@ complaints.forEach((c, index) => {
         <td>
             <select onchange="assignOfficer(${index}, this.value)">
                 <option value="">Select</option>
-                <option value="Officer A">Officer A</option>
-                <option value="Officer B">Officer B</option>
+                ${officerOptions}
             </select>
         </td>
     </tr>
     `;
 });
 
-function assignOfficer(index, officer) {
-    complaints[index].assignedOfficer = officer;
-    complaints[index].status = "Assigned";
-    localStorage.setItem("complaints", JSON.stringify(complaints));
-    alert("Officer assigned");
-    location.reload();
+// Assign officer
+function assignOfficer(index, officer){
+    if(officer){
+        complaints[index].assignedOfficer = officer;
+        complaints[index].status = "Assigned";
+        localStorage.setItem("complaints", JSON.stringify(complaints));
+        alert("Officer assigned successfully");
+        location.reload();
+    }
 }
 
-function logout() {
+function logout(){
     localStorage.clear();
     window.location.href = "login.html";
 }
