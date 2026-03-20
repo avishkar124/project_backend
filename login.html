@@ -17,11 +17,13 @@
 
 /* BACKGROUND */
 body {
-    margin: 0;
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    background: linear-gradient(rgba(11,60,93,0.85), rgba(50,140,193,0.85)),
-                url("cyber3.jpg") center/cover no-repeat;
-}
+        font-family: Arial;
+        background: linear-gradient(rgba(11,60,93,0.85), rgba(11,60,93,0.85)),
+                    url("cyber3.jpg");
+        background-size: cover;
+        background-position: center;
+        margin: 0;
+    }
 
 /* HEADER ON SAME BG */
 header {
@@ -84,7 +86,8 @@ nav a:hover::after { width: 100%; }
 .login-box {
     background: white;
     padding: 35px;
-    width: 380px;
+    width: 450px;
+    height:300px;
     border-radius: 15px;
     box-shadow: 0 15px 40px rgba(0,0,0,0.3);
     border-left: 6px solid var(--secondary);
@@ -146,6 +149,7 @@ nav a:hover::after { width: 100%; }
     border: 1px solid #ccc;
     font-size: 14px;
     transition: 0.3s;
+    box-sizing:border-box;
 }
 
 .login-box input:focus {
@@ -235,9 +239,9 @@ footer {
 
         <h2>User Login</h2>
 
-        <form action="login.php" method="POST">
-    <input type="email" name="email" required placeholder="Enter Email">
-    <input type="password" name="password" required placeholder="Enter Password">
+       <form action="login.php" method="POST">
+    <input type="email" name="email" placeholder="Enter Email" required>
+    <input type="password" name="password" placeholder="Enter Password" required>
     <button type="submit">Login</button>
 </form>
 
@@ -252,41 +256,7 @@ footer {
 <p>© 2026 Cyber Crime Complaint Management System</p>
 </footer>
 
-<script>
-function loginUser() {
 
-let email = document.getElementById("email").value.trim();
-let password = document.getElementById("password").value.trim();
-
-if (email === "" || password === "") {
-    document.getElementById("error").innerText = "All fields required";
-    return false;
-}
-
-localStorage.setItem("isLoggedIn", "true");
-
-if (email === "admin@ccms.com") {
-    localStorage.setItem("role", "admin");
-    window.location.href = "admin_dashboard.html";
-} 
-else if (email === "officerA@ccms.com") {
-    localStorage.setItem("role", "officer");
-    localStorage.setItem("officerName", "Officer A");
-    window.location.href = "officer_dashboard.html";
-} 
-else if (email === "officerB@ccms.com") {
-    localStorage.setItem("role", "officer");
-    localStorage.setItem("officerName", "Officer B");
-    window.location.href = "officer_dashboard.html";
-} 
-else {
-    localStorage.setItem("role", "user");
-    window.location.href = "dashboard.html";
-}
-
-return false;
-}
-</script>
 
 </body>
 </html>

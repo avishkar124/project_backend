@@ -6,11 +6,18 @@
 <title>Cyber Crime Awareness</title>
 
 <style>
-body {
+html, body {
     margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    background: linear-gradient(to right, #eef2f7, #f9fbfd);
-}
+    padding: 0;
+    min-height: 100%;
+body {
+        font-family: Arial;
+        background: linear-gradient(rgba(11,60,93,0.85), rgba(11,60,93,0.85)),
+                    url("cyber3.jpg");
+        background-size: cover;
+        background-position: center;
+        margin: 0;
+    }
 
 /* Header */
 header {
@@ -21,7 +28,25 @@ header {
     align-items: center;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
+header {
+    justify-content: space-between;
+}
 
+.home-btn {
+    background: white;
+    color: #0b3c5d;
+    border: none;
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.home-btn:hover {
+    background: #e3f2fd;
+}
 .logo-container {
     display: flex;
     align-items: center;
@@ -79,12 +104,18 @@ header {
 .accordion-header:hover {
     background: #e3f2fd;
 }
+.accordion-content p {
+  font-size:17px;
+}
+.awareness-container p{
+  font-size:18px;
+}
 
 .accordion-content {
     display: none;
     padding: 16px 18px;
     background: #ffffff;
-    font-size: 14px;
+    font-size: 20px;
     border-top: 1px solid #eee;
     color: #555;
 }
@@ -122,6 +153,8 @@ header {
         <img src="logoW.png.png" alt="Logo" class="logo">
         <h2>Cyber Crime Portal</h2>
     </div>
+
+    <button class="home-btn" onclick="location.href='dashboard.php'">Home</button>
 </header>
 
 <section class="awareness-container">
@@ -146,7 +179,13 @@ This is to facilitate better reporting of complaints.
 1. Child Pornography / CSAM <span class="arrow">▼</span>
 </div>
 <div class="accordion-content">
-Publishing or storing sexually explicit content involving minors is a serious offense under IT Act and IPC.
+<p>Child pornography (CP), also known as child sexual abuse material (CSAM) and by more informal terms such as kiddie porn, is erotic material that involves or depicts persons under the designated age of majority. The precise characteristics of what constitutes child pornography vary by criminal jurisdiction.</p>
+
+<p>Child pornography is often produced through online solicitation, coercion, and covert photography. Sexual abuse (such as forcible rape or statutory rape) is often involved during its production. Pornographic pictures of minors are also often produced by children and teenagers without the involvement of an adult. CSAM images and videos are frequently collected and shared online.</p>
+
+<p>Laws regarding child pornography generally include sexual images involving prepubescents, pubescent, or post-pubescent minors and computer-generated images that appear to involve them. Most individuals arrested for possessing child pornography are found to have images of prepubescent children. Those who possess pornographic images of post-pubescent minors are less likely to be prosecuted, even though such images also fall within the scope of the statutes.</p>
+
+<p>Child pornography is illegal and censored in most jurisdictions.[7][8][9] Ninety-four Interpol member states had laws specifically addressing child pornography as of 2008, not including nations that ban all pornography.</p>
 </div>
 </div>
 
@@ -155,7 +194,11 @@ Publishing or storing sexually explicit content involving minors is a serious of
 2. Cyber Bullying <span class="arrow">▼</span>
 </div>
 <div class="accordion-content">
-Online harassment through social media, emails, or messaging platforms.
+<p>Cyberbullying (cyberharassment or online bullying/harassment) is a form of bullying or harassment using electronic means. Since the 2000s, it has become increasingly common, especially among teenagers and adolescents, due to young people's increased use of social media. Related issues include online/internet harassment and trolling. In 2015, according to cyberbullying statistics from the i-Safe Foundation, over half of adolescents and teens had been bullied online, and about the same number had engaged in cyberbullying. Both the bully and the victim are negatively affected, and the intensity, duration, and frequency of bullying are three aspects that increase the negative effects on both of them.</p>
+
+<p>Cyberbullying is in many cases an extension of already existing traditional bullying. Students who are bullied via the Internet have, in most cases, also been bullied in other more traditional ways before (e.g., physically or verbally). There are few students who are bullied exclusively over the Internet; these cyber victims are often physically stronger students, which causes bullies to prefer online confrontations over face-to-face contact at school.</p>
+
+<p>Awareness in the United States has risen in the 2010s, due in part to high-profile cases. Several US states and other countries have passed laws to combat cyberbullying. Some are designed to specifically target teen cyberbullying, while others extend from the scope of physical harassment. In cases of adult cyberharassment, these reports are usually filed beginning with local police. The laws differ by area or state.</p>
 </div>
 </div>
 
@@ -164,7 +207,11 @@ Online harassment through social media, emails, or messaging platforms.
 3. Cyber Stalking <span class="arrow">▼</span>
 </div>
 <div class="accordion-content">
-Repeated monitoring or harassment using digital tools causing fear or distress.
+<p>Cyberstalking is the use of the Internet or other electronic means to stalk or harass an individual, group, or organization. It may include false accusations, defamation, slander and libel. It may also include monitoring, identity theft, threats, vandalism, solicitation for sex, doxing, or blackmail. These unwanted behaviors are perpetrated online and cause intrusion into an individual's digital life as well as negatively impact a victim's mental and emotional well-being, as well as their sense of safety and security online.</p>
+
+<p>Cyberstalking is often accompanied by realtime or offline stalking. In many jurisdictions, such as California, both are criminal offenses.[5] Both are motivated by a desire to control, intimidate or influence a victim.A stalker may be an online stranger or a person whom the target knows. They may be anonymous and solicit involvement of other people online who do not even know the target.</p>
+
+<p>Cyberstalking is a criminal offense under various state anti-stalking, slander and harassment laws. A conviction can result in a restraining order, probation, or criminal penalties against the assailant, including jail. </p>
 </div>
 </div>
 
@@ -173,7 +220,13 @@ Repeated monitoring or harassment using digital tools causing fear or distress.
 4. Cyber Grooming <span class="arrow">▼</span>
 </div>
 <div class="accordion-content">
-Building emotional connection with minors online for exploitation.
+<p>Cyber grooming is the process of ‘befriending’ a young person online “to facilitate online sexual contact and/or a physical meeting with them with the goal of committing sexual abuse”.</p>
+
+<p>Cyber grooming is when someone (often an adult) befriends a child online and builds an emotional connection with future intentions of sexual abuse, sexual exploitation or trafficking. The main goals of cyber grooming are: to gain trust from the child, to obtain intimate and personal data from the child (often sexual in nature—such as sexual conversations, pictures, or videos) in order to threaten and blackmail for further inappropriate material.</p>
+
+<p>Perpetrators often take on fake identities of a child or teen and approach their victims in child-friendly websites, leaving children vulnerable and unaware of the fact that they have been approached for purposes of cyber grooming. Perpetrators often start conversations with inconspicuous and general questions about age, hobbies, school, family. They also attract children with gifts, offers for gift or guidance and favours to children. After gaining trust, they often ask the child to share nude photos or videos and get involved in sexually abusive conversations. Many of them also want to meet the child in a lonely place for the purpose of abuse. However, the children and young people can also unknowingly initiate the grooming process when they partake in websites or forums with lucrative offers such as money in exchange for contact details or intimate photos of themselves. </p>
+
+<p>The anonymity and accessibility of digital technology allows groomers to approach multiple children at one time, therefore exponentially multiplying the cases of cyber grooming. A 2012 UK-based survey revealed that 42 percent of children (ages 11-16 years old) received online attachments by email from strangers. Similarly, in a different study consisting of 264 grooming cases reported that: “suspects requested sexual images in 93.4 percent of cases, in 24 percent of the cases the young person was threatened with the distribution of existing images or other harm; the young person actually sent sexual images in 30 percent of the cases; and in 35.5 percent of cases the suspect sent the victim sexual images of themselves or requested the young person to interact by webcam” (ICMEC). On the contrary, there are only a few cases of convictions for the crime of cyber grooming globally, as two-thirds of the world’s countries have no specific laws regarding cyber grooming of children.</p>
 </div>
 </div>
 
@@ -248,6 +301,12 @@ function toggle(element) {
         arrow.textContent = "▲";
     }
 }
+function goHome() {
+    
+        window.location.href = "index.html";
+    
+}
+
 </script>
 
 </body>

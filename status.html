@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -34,6 +35,22 @@ header {
 .logo-container {
     display: flex;
     align-items: center;
+}
+.home-btn {
+    padding: 4px 12px;
+    font-size: 13px;
+    background: white;
+     color: #0b3c5d;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    width: auto;              /* important */
+    min-width: 70px;          /* optional small fixed width */
+}
+
+.home-btn:hover {
+     background: #e3f2fd;
 }
 
 .logo {
@@ -144,11 +161,15 @@ td select {
 
 <body>
 
-<header>
+<header style="justify-content: space-between;">
     <div class="logo-container">
         <img src="logoW.png.png" alt="Logo" class="logo">
         <h3>Cyber Crime Portal</h3>
     </div>
+
+    <button onclick="window.location.href='dashboard.html'" class="home-btn">
+        Home
+    </button>
 </header>
 
 <div class="container">
@@ -170,34 +191,7 @@ td select {
     </table>
 </div>
 
-<script>
-if (localStorage.getItem("isLoggedIn") !== "true") {
-    window.location.href = "login.html";
-}
 
-let complaints = JSON.parse(localStorage.getItem("complaints")) || [];
-let tableBody = document.getElementById("statusTable");
-
-if (complaints.length === 0) {
-    tableBody.innerHTML = `
-        <tr>
-            <td colspan="5" class="no-data">No complaints found</td>
-        </tr>
-    `;
-} else {
-    complaints.forEach(c => {
-        tableBody.innerHTML += `
-            <tr>
-                <td>${c.id}</td>
-                <td>${c.title}</td>
-                <td>${c.type}</td>
-                <td>${c.date}</td>
-                <td class="pending">${c.status}</td>
-            </tr>
-        `;
-    });
-}
-</script>
 
 </body>
 </html>

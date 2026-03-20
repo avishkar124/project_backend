@@ -1,32 +1,69 @@
 <?php
 session_start();
-include "db.php";
+include("db.php");
 
-$email = $_POST['email'];
-$password = $_POST['password'];
+$email = trim($_POST['email']);
+$password = trim($_POST['password']);
 
-// Fetch user by email
-$query = "SELECT * FROM users WHERE email=$1";
+//  select admin
+
+/* ---------- CHECK ADMIN LOGIN ---------- */
+
+/* ---------- CHECK ADMIN LOGIN ---------- */
+
+$admin_query = "SELECT * FROM admin WHERE a_email = $1";
+$admin_result = pg_query_params($conn, $admin_query,array($email));
+
+if($admin_result && pg_num_rows($admin_result) == 1){
+
+    $admin = pg_fetch_assoc($admin_result);
+
+    if($password == $admin['a_pass']){
+
+        $_SESSION['admin_id'] = $admin['a_id'];
+        $_SESSION['admin_name'] = $admin['a_name'];
+        $_SESSION['admin_email'] = $admin['a_email'];
+
+        header("Location: admin_dashboard.php");
+        exit();
+    }
+}
+
+// Select user using email
+$query = "SELECT id, name, email, password, role FROM users WHERE email = $1";
 $result = pg_query_params($conn, $query, array($email));
 
-if (pg_num_rows($result) == 1) {
+if ($result && pg_num_rows($result) == 1) {
 
-    $user = pg_fetch_assoc($result);
+    $row = pg_fetch_assoc($result);
 
-    // Verify password
-    if (password_verify($password, $user['password'])) {
+    // Verify hashed password
+    if (password_verify($password, $row['password'])) {
 
-        $_SESSION['user_id'] = $user['id'];
-        $_SESSION['user_name'] = $user['name'];
+        // Store session
+        $_SESSION['user_id'] = $row['id'];
+        $_SESSION['user_name'] = $row['name'];
+        $_SESSION['user_email'] = $row['email'];
+        $_SESSION['role'] = $row['role'];
+        
+        
 
-        header("Location: dashboard.html");
+        // Redirect based on role
+        if ($row['role'] == 'admin') {
+            header("Location: admin_dashboard.php");
+            
+        } elseif ($row['role'] == 'officer') {
+            header("Location: officer_dashboard.php");
+        } else {
+            header("Location: dashboard.php");
+        }
         exit();
 
     } else {
-        echo "<script>alert('Invalid password'); window.location.href='index.html';</script>";
+        echo "<script>alert('Invalid password'); window.location.href='login.html';</script>";
     }
 
 } else {
-    echo "<script>alert('User not found'); window.location.href='index.html';</script>";
+    echo "<script>alert('User not found'); window.location.href='login.html';</script>";
 }
 ?>

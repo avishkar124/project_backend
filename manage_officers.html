@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Manage Officers | Cyber Crime Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, sans-serif;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+body {
+        font-family: Arial;
+        background: linear-gradient(rgba(11,60,93,0.85), rgba(11,60,93,0.85)),
+                    url("cyber3.jpg");
+        background-size: cover;
+        background-position: center;
+        margin: 0;
+    }
+
+/* HEADER */
+header{
+    background:linear-gradient(to right,#0b3c5d,#328cc1);
+    color:white;
+    padding:14px 24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 8px rgba(0,0,0,0.15);
+}
+
+.logo-container{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo{
+    width:50px;
+    height:50px;
+}
+
+.header-right{
+    display:flex;
+    gap:10px;
+}
+
+.header-btn{
+    padding:7px 14px;
+    border:none;
+    border-radius:6px;
+    background:white;
+    color:#0b3c5d;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.header-btn:hover{
+    background:#eaf4ff;
+}
+
+.logout-btn{
+    background:#e45967;
+    color:white;
+}
+
+.logout-btn:hover{
+    background:#d94452;
+}
+
+/* PAGE */
+.page-title{
+    text-align:center;
+    margin:30px 0 20px;
+    color:white;
+    font-size:28px;
+    font-weight:700;
+}
+
+/* MAIN CONTAINER */
+.wrapper{
+    width:90%;
+    max-width:1100px;
+    margin:0 auto 40px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    border-radius:14px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.08);
+    padding:25px;
+    margin-bottom:25px;
+}
+
+.card h3{
+    color:#0b3c5d;
+    margin-bottom:18px;
+    font-size:22px;
+}
+
+/* FORM */
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.form-group.full{
+    grid-column:1 / -1;
+}
+
+label{
+    margin-bottom:6px;
+    font-weight:600;
+    color:#333;
+    font-size:14px;
+}
+
+input, select{
+    padding:11px 12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:14px;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus, select:focus{
+    border-color:#328cc1;
+    box-shadow:0 0 0 3px rgba(50,140,193,0.15);
+}
+
+.add-btn{
+    margin-top:10px;
+    padding:11px 20px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(to right,#28a745,#1f8a38);
+    color:white;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.add-btn:hover{
+    transform:translateY(-1px);
+    box-shadow:0 6px 14px rgba(0,0,0,0.15);
+}
+
+/* TABLE */
+.table-container{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+th, td{
+    padding:14px 10px;
+    text-align:center;
+    border-bottom:1px solid #e6e6e6;
+    font-size:14px;
+}
+
+th{
+    background:#0b3c5d;
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#f8fbff;
+}
+
+.action-btn{
+    border:none;
+    padding:7px 12px;
+    border-radius:6px;
+    font-size:13px;
+    cursor:pointer;
+    margin:0 4px;
+    transition:0.3s;
+}
+
+.edit-btn{
+    background:#ffc107;
+    color:#222;
+}
+
+.delete-btn{
+    background:#dc3545;
+    color:white;
+}
+
+.action-btn:hover{
+    transform:translateY(-1px);
+    box-shadow:0 4px 10px rgba(0,0,0,0.12);
+}
+
+@media (max-width:768px){
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .page-title{
+        font-size:24px;
+    }
+
+    header{
+        flex-direction:column;
+        gap:10px;
+        align-items:flex-start;
+    }
+
+    .header-right{
+        align-self:flex-end;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <img src="logoW.png.png" alt="Logo" class="logo">
+        <h2>Cyber Crime Portal</h2>
+    </div>
+
+    <div class="header-right">
+        <button class="header-btn" onclick="window.location.href='admin_dashboard.php'">Dashboard</button>
+        <button class="header-btn logout-btn" onclick="window.location.href='logout.php'">Logout</button>
+    </div>
+</header>
+
+<h2 class="page-title">Manage Officers</h2>
+
+<div class="wrapper">
+
+    <!-- ADD OFFICER FORM -->
+    <div class="card">
+        <h3>Add New Officer</h3>
+
+        <form>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Officer Name</label>
+                    <input type="text" placeholder="Enter officer name">
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter officer email">
+                </div>
+
+               <div class="form-group">
+    <label>Password</label>
+    <input type="password" placeholder="Enter password">
+</div>
+
+<div class="form-group">
+    <label>Confirm Password</label>
+    <input type="password" placeholder="Confirm password">
+</div>
+
+                <div class="form-group full">
+                    <button type="button" class="add-btn">Add Officer</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- OFFICERS TABLE -->
+    <div class="card">
+        <h3>Officers List</h3>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Officer ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>101</td>
+                        <td>Rahul Patil</td>
+                        <td>rahul@portal.com</td>
+                        <td>9876543210</td>
+                        <td>
+                            <button class="action-btn edit-btn">Edit</button>
+                            <button class="action-btn delete-btn">Delete</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>102</td>
+                        <td>Sneha Joshi</td>
+                        <td>sneha@portal.com</td>
+                        <td>9988776655</td>
+                        <td>
+                            <button class="action-btn edit-btn">Edit</button>
+                            <button class="action-btn delete-btn">Delete</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>103</td>
+                        <td>Amit Shinde</td>
+                        <td>amit@portal.com</td>
+                        <td>9123456780</td>
+                        <td>
+                            <button class="action-btn edit-btn">Edit</button>
+                            <button class="action-btn delete-btn">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

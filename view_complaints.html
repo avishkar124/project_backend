@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>View Complaints | Admin Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, sans-serif;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+
+body {
+        font-family: Arial;
+        background: linear-gradient(rgba(11,60,93,0.85), rgba(11,60,93,0.85)),
+                    url("cyber3.jpg");
+        background-size: cover;
+        background-position: center;
+        margin: 0;
+    }
+
+/* HEADER */
+header{
+    background: linear-gradient(90deg, #0b3c5d, #124e78);
+    color:white;
+    padding:14px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+
+.logo-container{
+    display:flex;
+    align-items:center;
+}
+
+.logo{
+    width:50px;
+    height:50px;
+    margin-right:10px;
+}
+
+.header-btn{
+    background:white;
+    color:#0b3c5d;
+    border:none;
+    padding:8px 14px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:13px;
+}
+
+.header-btn:hover{
+    background:#e3f2fd;
+}
+
+/* PAGE */
+.page-title{
+    text-align:center;
+    margin:30px 0 20px;
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+}
+
+/* CONTAINER */
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:0 auto 40px;
+    background:white;
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* SEARCH */
+.search-box{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+}
+
+.search-box input{
+    flex:1;
+    min-width:250px;
+    padding:11px 14px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:14px;
+}
+
+.search-box button{
+    padding:11px 18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.search-btn{
+    background:#0b3c5d;
+    color:white;
+}
+
+.reset-btn{
+    background:#6c757d;
+    color:white;
+}
+
+.search-box button:hover{
+    transform:translateY(-1px);
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+}
+
+th{
+    background:#0b3c5d;
+    color:white;
+    padding:14px 10px;
+    font-size:14px;
+    text-align:center;
+}
+
+td{
+    padding:14px 10px;
+    border-bottom:1px solid #eee;
+    text-align:center;
+    font-size:14px;
+}
+
+tr:nth-child(even){
+    background:#f8fbff;
+}
+
+tr:hover{
+    background:#eef6ff;
+}
+
+.view-btn{
+    background:#17a2b8;
+    color:white;
+    border:none;
+    padding:7px 14px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:600;
+}
+
+.view-btn:hover{
+    background:#138496;
+}
+
+.no-data{
+    text-align:center;
+    color:gray;
+    padding:18px;
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    z-index:999;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.55);
+}
+
+.modal-content{
+    background:white;
+    width:90%;
+    max-width:650px;
+    margin:60px auto;
+    border-radius:14px;
+    padding:25px;
+    position:relative;
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+    animation:fadeIn 0.3s ease;
+}
+
+.close-btn{
+    position:absolute;
+    top:12px;
+    right:16px;
+    font-size:24px;
+    cursor:pointer;
+    color:#666;
+}
+
+.close-btn:hover{
+    color:red;
+}
+
+.detail-box{
+    background:#f7f9fc;
+    padding:12px 14px;
+    border-radius:8px;
+    margin-bottom:12px;
+}
+
+.detail-label{
+    font-size:13px;
+    color:#666;
+    font-weight:bold;
+    margin-bottom:4px;
+}
+
+.detail-value{
+    font-size:15px;
+    color:#222;
+    word-break:break-word;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(15px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@media(max-width:768px){
+    .container{
+        width:95%;
+        padding:15px;
+    }
+
+    .page-title{
+        font-size:24px;
+    }
+
+    table{
+        font-size:13px;
+    }
+
+    th, td{
+        padding:10px 6px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <img src="logoW.png.png" alt="Logo" class="logo">
+        <h2>Admin Panel</h2>
+    </div>
+    <button class="header-btn" onclick="window.location.href='admin_dashboard.php'">Back</button>
+</header>
+
+<h2 class="page-title">View Complaints</h2>
+
+<div class="container">
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search by Complaint ID">
+        <button class="search-btn" onclick="searchComplaint()">Search</button>
+        <button class="reset-btn" onclick="resetSearch()">Reset</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Complaint ID</th>
+                <th>Title</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="complaintTable">
+        </tbody>
+    </table>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="complaintModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h2 style="text-align:center; color:#0b3c5d; margin-bottom:20px;">Complaint Details</h2>
+
+        <div class="detail-box">
+            <div class="detail-label">Complaint ID</div>
+            <div class="detail-value" id="detailId"></div>
+        </div>
+
+        <div class="detail-box">
+            <div class="detail-label">Title</div>
+            <div class="detail-value" id="detailTitle"></div>
+        </div>
+
+        <div class="detail-box">
+            <div class="detail-label">Type</div>
+            <div class="detail-value" id="detailType"></div>
+        </div>
+
+        <div class="detail-box">
+            <div class="detail-label">Description</div>
+            <div class="detail-value" id="detailDescription"></div>
+        </div>
+
+        <div class="detail-box">
+            <div class="detail-label">Incident Date</div>
+            <div class="detail-value" id="detailDate"></div>
+        </div>
+
+        <div class="detail-box">
+            <div class="detail-label">Status</div>
+            <div class="detail-value" id="detailStatus"></div>
+        </div>
+
+        <div class="detail-box">
+            <div class="detail-label">Evidence</div>
+            <div class="detail-value" id="detailEvidence"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+let complaints = [
+    {
+        id: "C101",
+        title: "Instagram Account Hacked",
+        type: "Hacking",
+        description: "My Instagram account was hacked and the password was changed without my permission.",
+        date: "2026-03-15",
+        status: "Pending",
+        evidence: "screenshot1.png, email.pdf"
+    },
+    {
+        id: "C102",
+        title: "Fake Job Offer Scam",
+        type: "Online Fraud",
+        description: "I received a fake job offer and was asked to pay registration fees online.",
+        date: "2026-03-12",
+        status: "Under Review",
+        evidence: "offer_letter.pdf, payment.png"
+    },
+    {
+        id: "C103",
+        title: "Cyber Bullying on Social Media",
+        type: "Cyber Bullying",
+        description: "Someone is posting abusive comments and threatening messages repeatedly.",
+        date: "2026-03-10",
+        status: "Resolved",
+        evidence: "chat_screenshot.jpg"
+    }
+];
+
+function loadComplaints(data){
+    let table = document.getElementById("complaintTable");
+    table.innerHTML = "";
+
+    if(data.length === 0){
+        table.innerHTML = `<tr><td colspan="5" class="no-data">No complaints found</td></tr>`;
+        return;
+    }
+
+    data.forEach((c, index) => {
+        table.innerHTML += `
+            <tr>
+                <td>${c.id}</td>
+                <td>${c.title}</td>
+                <td>${c.type}</td>
+                <td>${c.status}</td>
+                <td><button class="view-btn" onclick="viewComplaint(${index}, filteredComplaints)">View</button></td>
+            </tr>
+        `;
+    });
+}
+
+let filteredComplaints = complaints;
+loadComplaints(filteredComplaints);
+
+function searchComplaint(){
+    let searchValue = document.getElementById("searchInput").value.trim().toLowerCase();
+
+    filteredComplaints = complaints.filter(c => 
+        c.id.toLowerCase().includes(searchValue)
+    );
+
+    loadComplaints(filteredComplaints);
+}
+
+function resetSearch(){
+    document.getElementById("searchInput").value = "";
+    filteredComplaints = complaints;
+    loadComplaints(filteredComplaints);
+}
+
+function viewComplaint(index, list){
+    let c = list[index];
+
+    document.getElementById("detailId").innerText = c.id;
+    document.getElementById("detailTitle").innerText = c.title;
+    document.getElementById("detailType").innerText = c.type;
+    document.getElementById("detailDescription").innerText = c.description;
+    document.getElementById("detailDate").innerText = c.date;
+    document.getElementById("detailStatus").innerText = c.status;
+    document.getElementById("detailEvidence").innerText = c.evidence;
+
+    document.getElementById("complaintModal").style.display = "block";
+}
+
+function closeModal(){
+    document.getElementById("complaintModal").style.display = "none";
+}
+
+window.onclick = function(event){
+    let modal = document.getElementById("complaintModal");
+    if(event.target === modal){
+        modal.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>

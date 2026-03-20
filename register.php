@@ -30,8 +30,11 @@ $query = "INSERT INTO users (name, email, mob_no, password) VALUES ($1, $2, $3, 
 $result = pg_query_params($conn, $query, array($name, $email, $mobile, $hashed_password));
 
 if ($result) {
-    echo "<script>alert('Registration successful'); window.location.href='index.html';</script>";
+    header("Location: login.html");
+    exit();
 } else {
-    echo pg_last_error($conn);
+    echo "Error: " . pg_last_error($conn);
 }
+
+
 ?>
