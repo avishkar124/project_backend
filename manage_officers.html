@@ -1,3 +1,76 @@
+<?php
+session_start();
+include("db.php");
+
+if (!isset($_SESSION['admin_id'])) {
+    header("Location: login.html");
+    exit();
+}
+
+$message = "";
+$error = "";
+
+/* ADD OFFICER */
+if (isset($_POST['add_officer'])) {
+    $name = trim($_POST['name']);
+    $email = trim($_POST['email']);
+    $password = trim($_POST['password']);
+    $confirm_password = trim($_POST['confirm_password']);
+
+    if ($name == "" || $email == "" || $password == "" || $confirm_password == "") {
+        $error = "All fields are required.";
+    }
+    elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $error = "Enter valid email address.";
+    }
+    elseif (strlen($password) < 6) {
+        $error = "Password must be at least 6 characters.";
+    }
+    elseif ($password != $confirm_password) {
+        $error = "Passwords do not match.";
+    }
+    else {
+        $check_query = "SELECT * FROM officers WHERE o_email = $1";
+        $check_result = pg_query_params($conn, $check_query, array($email));
+
+        if ($check_result && pg_num_rows($check_result) > 0) {
+            $error = "Officer email already exists.";
+        } else {
+            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+
+            $insert_query = "INSERT INTO officers (o_name, o_email, o_pass) VALUES ($1, $2, $3)";
+            $insert_result = pg_query_params($conn, $insert_query, array($name, $email, $hashed_password));
+
+            if ($insert_result) {
+                $message = "Officer added successfully.";
+            } else {
+                $error = "Failed to add officer.";
+            }
+        }
+    }
+}
+
+/* DELETE OFFICER */
+if (isset($_GET['delete_id'])) {
+    $delete_id = $_GET['delete_id'];
+
+    $delete_query = "DELETE FROM officers WHERE o_id = $1";
+    $delete_result = pg_query_params($conn, $delete_query, array($delete_id));
+
+    if ($delete_result) {
+        header("Location: manage_officers.php");
+        exit();
+    } else {
+        $error = "Failed to delete officer.";
+    }
+}
+
+/* FETCH ALL OFFICERS */
+$officers_query = "SELECT o_id, o_name, o_email FROM officers ORDER BY o_id DESC";
+$officers_result = pg_query($conn, $officers_query);
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>

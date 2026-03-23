@@ -7,7 +7,25 @@ $password = trim($_POST['password']);
 
 //  select admin
 
-/* ---------- CHECK ADMIN LOGIN ---------- */
+/* ---------- CHECK OFFICER LOGIN ---------- */
+
+$officer_query = "SELECT * FROM officers WHERE email = $1";
+$officer_result = pg_query_params($conn, $officer_query, array($email));
+
+if ($officer_result && pg_num_rows($officer_result) == 1) {
+
+    $officer = pg_fetch_assoc($officer_result);
+
+    if (password_verify($password, $officer['password'])) {
+
+        $_SESSION['officer_id'] = $officer['o_id'];
+        $_SESSION['officer_name'] = $officer['name'];
+        $_SESSION['officer_email'] = $officer['email'];
+
+        header("Location: officer_dashboard.php");
+        exit();
+    }
+}
 
 /* ---------- CHECK ADMIN LOGIN ---------- */
 

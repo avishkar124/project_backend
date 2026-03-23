@@ -17,15 +17,17 @@ html, body {
     margin: 0;
     padding: 0;
     min-height: 100%;
+}
 
-body {
-        font-family: Arial;
-        background: linear-gradient(rgba(11,60,93,0.85), rgba(11,60,93,0.85)),
-                    url("cyber3.jpg");
-        background-size: cover;
-        background-position: center;
-        margin: 0;
-    }
+body{
+    font-family: Arial;
+    background: linear-gradient(rgba(11,60,93,0.85), rgba(11,60,93,0.85)),
+                url("cyber3.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
 
 /* HEADER */
 header{
@@ -99,6 +101,15 @@ header{
     border:1px solid #ccc;
     border-radius:8px;
     font-size:14px;
+}
+
+.search-box select{
+    min-width:180px;
+    padding:11px 14px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:14px;
+    background:white;
 }
 
 .search-box button{
@@ -275,7 +286,15 @@ tr:hover{
 
     <div class="search-box">
         <input type="text" id="searchInput" placeholder="Search by Complaint ID">
-        <button class="search-btn" onclick="searchComplaint()">Search</button>
+
+        <select id="statusFilter">
+            <option value="">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Resolved">Resolved</option>
+        </select>
+
+        <button class="search-btn" onclick="searchComplaint()">Apply</button>
         <button class="reset-btn" onclick="resetSearch()">Reset</button>
     </div>
 
@@ -369,6 +388,8 @@ let complaints = [
     }
 ];
 
+let filteredComplaints = complaints;
+
 function loadComplaints(data){
     let table = document.getElementById("complaintTable");
     table.innerHTML = "";
@@ -385,33 +406,36 @@ function loadComplaints(data){
                 <td>${c.title}</td>
                 <td>${c.type}</td>
                 <td>${c.status}</td>
-                <td><button class="view-btn" onclick="viewComplaint(${index}, filteredComplaints)">View</button></td>
+                <td><button class="view-btn" onclick="viewComplaint(${index})">View</button></td>
             </tr>
         `;
     });
 }
 
-let filteredComplaints = complaints;
 loadComplaints(filteredComplaints);
 
 function searchComplaint(){
     let searchValue = document.getElementById("searchInput").value.trim().toLowerCase();
+    let statusValue = document.getElementById("statusFilter").value;
 
-    filteredComplaints = complaints.filter(c => 
-        c.id.toLowerCase().includes(searchValue)
-    );
+    filteredComplaints = complaints.filter(c => {
+        let matchId = c.id.toLowerCase().includes(searchValue);
+        let matchStatus = statusValue === "" || c.status === statusValue;
+        return matchId && matchStatus;
+    });
 
     loadComplaints(filteredComplaints);
 }
 
 function resetSearch(){
     document.getElementById("searchInput").value = "";
+    document.getElementById("statusFilter").value = "";
     filteredComplaints = complaints;
     loadComplaints(filteredComplaints);
 }
 
-function viewComplaint(index, list){
-    let c = list[index];
+function viewComplaint(index){
+    let c = filteredComplaints[index];
 
     document.getElementById("detailId").innerText = c.id;
     document.getElementById("detailTitle").innerText = c.title;

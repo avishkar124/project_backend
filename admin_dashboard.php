@@ -144,11 +144,11 @@ header h2{
 
 <script>
 function goToOfficers(){
-    window.location.href = "manage_officers.html";
+    window.location.href = "manage_officers.php";
 }
 
 function goToComplaints(){
-    window.location.href = "view_complaints.html";
+    window.location.href = "view_complaints.php";
 }
 
 function logout(){
